@@ -40,6 +40,9 @@ export function FournisseurSession({ children }: { children: React.ReactNode }) 
   const [utilisateur, setUtilisateur] = useState<Utilisateur | null>(null);
 
   const fermer = useCallback(async () => {
+    // Le serveur efface son cookie ; sur mobile il n'y en a pas, mais l'appel
+    // garde le même contrat que le web. Hors ligne, on se déconnecte quand même.
+    await api.post("/auth/logout").catch(() => undefined);
     await effacerJeton();
     setUtilisateur(null);
     setEtat("invite");

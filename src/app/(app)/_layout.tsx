@@ -1,11 +1,11 @@
 import { Redirect } from "expo-router";
 import { Tabs } from "expo-router/js-tabs";
-import { BookOpen, CircleUserRound, Layers, MessageCircle } from "lucide-react-native";
+import { BookOpen, CalendarClock, House, Layers, MessageCircle } from "lucide-react-native";
 
 import { useSession } from "@/lib/session";
 import { POLICES, useCouleurs } from "@/lib/theme";
 
-/** Quatre onglets : ce qu'on fait chaque jour d'abord, le reste ensuite. */
+/** Cinq onglets, comme la navigation du web ; le compte s'ouvre depuis l'accueil. */
 export default function LayoutApp() {
   const c = useCouleurs();
   const { etat } = useSession();
@@ -25,6 +25,10 @@ export default function LayoutApp() {
     >
       <Tabs.Screen
         name="index"
+        options={{ title: "Accueil", tabBarIcon: ({ color, size }) => <House color={color} size={size} /> }}
+      />
+      <Tabs.Screen
+        name="reviser"
         options={{ title: "Réviser", tabBarIcon: ({ color, size }) => <Layers color={color} size={size} /> }}
       />
       <Tabs.Screen
@@ -36,8 +40,8 @@ export default function LayoutApp() {
         options={{ title: "Mes cours", tabBarIcon: ({ color, size }) => <BookOpen color={color} size={size} /> }}
       />
       <Tabs.Screen
-        name="moi"
-        options={{ title: "Moi", tabBarIcon: ({ color, size }) => <CircleUserRound color={color} size={size} /> }}
+        name="rythme"
+        options={{ title: "Rythme", tabBarIcon: ({ color, size }) => <CalendarClock color={color} size={size} /> }}
       />
     </Tabs>
   );

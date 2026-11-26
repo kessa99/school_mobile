@@ -26,6 +26,10 @@ interface Session {
     accepte_cgu: boolean;
   }) => Promise<void>;
   deconnecter: () => Promise<void>;
+  /** Le lien magique envoyé par le bot (`/suivi`). */
+  ouvrirAvecLien: (token: string) => Promise<void>;
+  /** Le jeton d'identité rendu par Google. */
+  connecterGoogle: (credential: string) => Promise<void>;
 }
 
 interface SessionOuverte {
@@ -40,6 +44,9 @@ export function FournisseurSession({ children }: { children: React.ReactNode }) 
   const [utilisateur, setUtilisateur] = useState<Utilisateur | null>(null);
 
   const fermer = useCallback(async () => {
+    // Le serveur efface son cookie ; sur mobile il n'y en a pas, mais l'appel
+    // garde le même contrat que le web. Hors ligne, on se déconnecte quand même.
+    await api.post("/auth/logout").catch(() => undefined);
     await effacerJeton();
     setUtilisateur(null);
     setEtat("invite");
@@ -77,6 +84,10 @@ export function FournisseurSession({ children }: { children: React.ReactNode }) 
       ),
     inscrire: async (donnees) => ouvrir(await api.post<SessionOuverte>("/auth/register", donnees)),
     deconnecter: fermer,
+    ouvrirAvecLien: async (token) =>
+      ouvrir(await api.post<SessionOuverte>("/auth/session", { token })),
+    connecterGoogle: async (credential) =>
+      ouvrir(await api.post<SessionOuverte>("/auth/google", { credential })),
   };
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;

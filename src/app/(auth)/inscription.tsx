@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ChoixPays } from "@/components/choix-pays";
+import { BoutonGoogle, GOOGLE_CONFIGURE, SeparateurEmail } from "@/components/bouton-google";
 import { Bouton, Champ, Texte } from "@/components/ui";
 import { ErreurApi } from "@/lib/api";
 import { useSession } from "@/lib/session";
@@ -64,6 +65,14 @@ export default function Inscription() {
             <Texte ton="titre">Créer mon compte</Texte>
             <Texte ton="doux">Gratuit. Tes cours restent à toi.</Texte>
           </View>
+
+          {/* Google d'abord : le chemin le plus court sur un téléphone. */}
+          {GOOGLE_CONFIGURE && (
+            <View style={{ gap: 16 }}>
+              <BoutonGoogle onErreur={setErreur} />
+              <SeparateurEmail />
+            </View>
+          )}
 
           <View style={{ gap: 16 }}>
             <Champ libelle="Prénom (facultatif)" value={nom} onChangeText={setNom} autoComplete="given-name" />

@@ -37,7 +37,14 @@
           }
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "La caméra sert à photographier une copie ou un exercice pour le prof.",
+          "photosPermission": "Tes photos servent à envoyer une copie ou un exercice au prof."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

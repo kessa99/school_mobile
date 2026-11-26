@@ -2,6 +2,8 @@ import { Redirect } from "expo-router";
 import { Tabs } from "expo-router/js-tabs";
 import { BookOpen, CalendarClock, House, Layers, MessageCircle } from "lucide-react-native";
 
+import { useReponsesNotifications } from "@/lib/reponses-notifications";
+import { GardeCgu } from "@/components/compte-cgu";
 import { useSession } from "@/lib/session";
 import { POLICES, useCouleurs } from "@/lib/theme";
 
@@ -9,9 +11,12 @@ import { POLICES, useCouleurs } from "@/lib/theme";
 export default function LayoutApp() {
   const c = useCouleurs();
   const { etat } = useSession();
+  useReponsesNotifications(etat === "connecte");
   // La session tombe (déconnexion, jeton expiré) : retour à la connexion.
   if (etat !== "connecte") return <Redirect href="/connexion" />;
+  // CGU à accepter ou pays manquant : la porte d'entrée passe avant tout (comme sur le web).
   return (
+    <GardeCgu>
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -44,5 +49,7 @@ export default function LayoutApp() {
         options={{ title: "Rythme", tabBarIcon: ({ color, size }) => <CalendarClock color={color} size={size} /> }}
       />
     </Tabs>
+    </GardeCgu>
   );
 }
+

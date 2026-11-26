@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Eclat } from "@/components/eclat";
+import { BoutonGoogle, GOOGLE_CONFIGURE, SeparateurEmail } from "@/components/bouton-google";
 import { Bouton, Champ, Texte } from "@/components/ui";
 import { ErreurApi } from "@/lib/api";
 import { useSession } from "@/lib/session";
@@ -53,6 +54,14 @@ export default function Connexion() {
               Ton cours devient des questions, une à la fois.
             </Texte>
           </View>
+
+          {/* Google d'abord : le chemin le plus court sur un téléphone. */}
+          {GOOGLE_CONFIGURE && (
+            <View style={{ gap: 16 }}>
+              <BoutonGoogle onErreur={setErreur} />
+              <SeparateurEmail />
+            </View>
+          )}
 
           <View style={{ gap: 16 }}>
             <Champ

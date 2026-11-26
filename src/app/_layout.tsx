@@ -11,10 +11,13 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { useColorScheme } from "react-native";
 
+import { configurer as configurerNotifications } from "@/lib/notifications";
 import { FournisseurSession, useSession } from "@/lib/session";
 import { COULEURS } from "@/lib/theme";
 
 SplashScreen.preventAutoHideAsync();
+// Canaux Android, boutons « Répondre » / « Dans 1 h », affichage au premier plan.
+configurerNotifications().catch(() => undefined);
 
 export default function Racine() {
   const sombre = useColorScheme() === "dark";

@@ -26,6 +26,10 @@ interface Session {
     accepte_cgu: boolean;
   }) => Promise<void>;
   deconnecter: () => Promise<void>;
+  /** Le lien magique envoyé par le bot (`/suivi`). */
+  ouvrirAvecLien: (token: string) => Promise<void>;
+  /** Le jeton d'identité rendu par Google. */
+  connecterGoogle: (credential: string) => Promise<void>;
 }
 
 interface SessionOuverte {
@@ -80,6 +84,10 @@ export function FournisseurSession({ children }: { children: React.ReactNode }) 
       ),
     inscrire: async (donnees) => ouvrir(await api.post<SessionOuverte>("/auth/register", donnees)),
     deconnecter: fermer,
+    ouvrirAvecLien: async (token) =>
+      ouvrir(await api.post<SessionOuverte>("/auth/session", { token })),
+    connecterGoogle: async (credential) =>
+      ouvrir(await api.post<SessionOuverte>("/auth/google", { credential })),
   };
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;

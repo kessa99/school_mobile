@@ -4,9 +4,9 @@
  * prof à gauche en texte libre sous sa signature, la barre arrondie en bas.
  */
 
-import { ArrowUp } from "lucide-react-native";
+import { ArrowUp, BookOpen, FileText } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Animated, Pressable, StyleSheet, TextInput, View } from "react-native";
+import { Animated, Platform, Pressable, StyleSheet, TextInput, View } from "react-native";
 
 import { POLICES, useCouleurs } from "@/lib/theme";
 
@@ -62,13 +62,53 @@ export function AttenteProf() {
   );
 }
 
-export function BulleEleve({ texte, ton }: { texte: string; ton?: "juste" | "faux" }) {
+export function BulleEleve({
+  texte,
+  piece,
+  passage,
+  ton,
+}: {
+  texte: string;
+  piece?: string;
+  passage?: string;
+  /** Une réponse de révision, une fois jugée. */
+  ton?: "juste" | "faux";
+}) {
   const c = useCouleurs();
   const fond = ton === "juste" ? c.pretFond : ton === "faux" ? c.echecFond : c.bulle;
   const encre = ton === "juste" ? c.pret : ton === "faux" ? c.echec : c.encre;
+  const jointe = piece ?? passage;
   return (
-    <View style={[styles.bulle, { backgroundColor: fond }]}>
-      <Texte style={{ color: encre, fontSize: 15, lineHeight: 21 }}>{texte}</Texte>
+    <View style={{ alignSelf: "flex-end", maxWidth: "82%", alignItems: "flex-end", gap: 6 }}>
+      {jointe ? <Jointe nom={jointe} fichier={piece !== undefined} /> : null}
+      {texte ? (
+        <View style={[styles.bulle, { backgroundColor: fond }]}>
+          <Texte style={{ color: encre, fontSize: 15, lineHeight: 21 }}>{texte}</Texte>
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/** La pastille d'une pièce jointe : un fichier, ou un passage du cours. */
+export function Jointe({
+  nom,
+  fichier,
+  droite,
+}: {
+  nom: string;
+  fichier: boolean;
+  droite?: React.ReactNode;
+}) {
+  const c = useCouleurs();
+  const Icone = fichier ? FileText : BookOpen;
+  return (
+    <View style={[styles.jointe, { backgroundColor: c.eclatFond }]}>
+      <Icone size={14} color={c.eclat} />
+      <Texte numberOfLines={1} style={{ fontSize: 12, lineHeight: 16, flexShrink: 1 }}>
+        {nom}
+      </Texte>
+      {droite}
     </View>
   );
 }
@@ -150,6 +190,7 @@ export function BarreSaisie({
   maxLength = 1000,
   libelle,
   aide,
+  gauche,
 }: {
   valeur: string;
   onChange: (valeur: string) => void;
@@ -161,6 +202,8 @@ export function BarreSaisie({
   /** Lu par les lecteurs d'écran à la place du placeholder. */
   libelle: string;
   aide?: string;
+  /** Le + du prof, par exemple. */
+  gauche?: React.ReactNode;
 }) {
   const c = useCouleurs();
   return (
@@ -169,14 +212,19 @@ export function BarreSaisie({
         style={[
           styles.barre,
           { backgroundColor: c.carte, borderColor: c.trait, opacity: desactive ? 0.6 : 1 },
+          gauche ? { paddingLeft: 6 } : null,
         ]}
       >
+        {gauche}
         <TextInput
           accessibilityLabel={libelle}
           value={valeur}
           onChangeText={onChange}
           editable={!desactive}
           multiline
+          // Le navigateur ouvre une zone de texte sur deux lignes : une seule
+          // suffit, elle grandit avec le texte. Les téléphones font déjà ainsi.
+          {...(Platform.OS === "web" ? { numberOfLines: 1 } : {})}
           maxLength={maxLength}
           placeholder={placeholder}
           placeholderTextColor={c.discret}
@@ -212,6 +260,15 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     borderBottomRightRadius: 6,
   },
+  jointe: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    maxWidth: "100%",
+    borderRadius: 999,
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+  },
   source: { alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   puce: {
     minHeight: 40,
@@ -239,4 +296,41 @@ const styles = StyleSheet.create({
     fontFamily: POLICES.texte,
   },
   envoyer: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center" },
+});
+
+/** Un bouton rond de l'en-tête, à gauche ou à droite. */
+export function BoutonRond({
+  libelle,
+  onPress,
+  children,
+}: {
+  libelle: string;
+  onPress: () => void;
+  children: React.ReactNode;
+}) {
+  const c = useCouleurs();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={libelle}
+      onPress={onPress}
+      style={({ pressed }) => [
+        stylesRond.rond,
+        { backgroundColor: pressed ? c.bulle : c.carte, borderColor: c.trait },
+      ]}
+    >
+      {children}
+    </Pressable>
+  );
+}
+
+const stylesRond = StyleSheet.create({
+  rond: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

@@ -15,6 +15,8 @@ export default function LayoutApp() {
     <Tabs
       screenOptions={{
         headerShown: false,
+        // Le clavier monte : la barre d'onglets s'efface pour laisser la place.
+        tabBarHideOnKeyboard: true,
         tabBarActiveTintColor: c.eclat,
         tabBarInactiveTintColor: c.discret,
         tabBarStyle: { backgroundColor: c.fond, borderTopColor: c.trait },

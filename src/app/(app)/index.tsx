@@ -215,7 +215,7 @@ export default function Accueil() {
               style={({ pressed }) => [styles.compteurs, pressed && { backgroundColor: c.bulle }]}
             >
               <Texte style={[styles.corps, styles.chiffres, { fontFamily: POLICES.moyen }]}>
-                {pluriel(overview.documents.total, "cours")}
+                {pluriel(overview.documents.total, "cours", "cours")}
               </Texte>
               <Texte style={[styles.corps, styles.chiffres, { color: c.pret }]}>
                 {overview.documents.prets} prêt{overview.documents.prets > 1 ? "s" : ""}

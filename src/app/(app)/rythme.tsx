@@ -5,17 +5,25 @@
 
 import { Bell, BellOff, Minus, Plus } from "lucide-react-native";
 import { useEffect, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Switch, View } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from "react-native";
+
+import {
+  afficher as afficherReveil,
+  ouvrirReglageSuperposition,
+  peutSuperposer,
+  reveilDisponible,
+} from "@reveil";
 
 import { ChoixCours } from "@/components/choix-cours";
 import { Ecran } from "@/components/ecran";
 import { Chargement, Erreur } from "@/components/etats";
 import { Bouton, Texte } from "@/components/ui";
-import { ErreurApi, api } from "@/lib/api";
+import { BASE, ErreurApi, api } from "@/lib/api";
+import { lireJeton } from "@/lib/jeton";
 import { activer, desactiver, essayer, lireEtat, type EtatPush } from "@/lib/notifications";
 import { POLICES, useCouleurs } from "@/lib/theme";
 import { useApi } from "@/lib/use-api";
-import type { Configuration } from "@/types/api";
+import type { Configuration, QuestionServie } from "@/types/api";
 
 const JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
@@ -472,6 +480,44 @@ function SectionNotifications({
           Cet appareil ne peut pas recevoir de notifications. Tes questions restent dans Réviser, à
           l&apos;heure prévue.
         </Texte>
+      )}
+
+      {/* La question par-dessus l'app en cours : indépendante du push, elle
+          a sa propre autorisation (Android). */}
+      {Platform.OS === "android" && reveilDisponible && !peutSuperposer() && (
+        <View style={{ gap: 8 }}>
+          <Texte ton="doux" style={{ fontSize: 14 }}>
+            Pour que la question s&apos;affiche par-dessus ce que tu fais, et y reste jusqu&apos;à
+            ta réponse, autorise « Afficher par-dessus les autres applis ».
+          </Texte>
+          <Bouton
+            variante="contour"
+            libelle="Autoriser l'affichage par-dessus"
+            onPress={ouvrirReglageSuperposition}
+          />
+        </View>
+      )}
+      {__DEV__ && Platform.OS === "android" && reveilDisponible && (
+        <Bouton
+          variante="contour"
+          libelle="Essayer la fenêtre (développement)"
+          onPress={async () => {
+            const question = await api.get<QuestionServie | null>("/revision/suivante");
+            const jeton = await lireJeton();
+            if (question && jeton) {
+              afficherReveil(
+                {
+                  flashcard_id: question.flashcard_id,
+                  enonce: question.enonce,
+                  choix: question.choix,
+                  titre_document: question.titre_document,
+                },
+                jeton,
+                BASE,
+              );
+            }
+          }}
+        />
       )}
 
       {retour && (

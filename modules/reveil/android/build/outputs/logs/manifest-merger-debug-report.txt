@@ -1,0 +1,24 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:1:1-5:12
+INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:1:1-5:12
+	package
+		INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:1:11-69
+uses-permission#android.permission.SYSTEM_ALERT_WINDOW
+ADDED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:3:3-76
+	android:name
+		ADDED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:3:20-73
+uses-permission#android.permission.INTERNET
+ADDED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:4:3-65
+	android:name
+		ADDED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml:4:20-62
+uses-sdk
+INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml
+INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/AndroidManifest.xml

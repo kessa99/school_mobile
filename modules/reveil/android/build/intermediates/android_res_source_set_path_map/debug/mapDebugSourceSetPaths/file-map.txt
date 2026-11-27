@@ -1,0 +1,9 @@
+expo.modules.reveil-pngs-0 /home/attito/Boulot/school/school_mobile/modules/reveil/android/build/generated/res/pngs/debug
+expo.modules.reveil-updated_navigation_xml-1 /home/attito/Boulot/school/school_mobile/modules/reveil/android/build/generated/updated_navigation_xml/debug
+expo.modules.reveil-mergeDebugResources-2 /home/attito/Boulot/school/school_mobile/modules/reveil/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
+expo.modules.reveil-mergeDebugResources-3 /home/attito/Boulot/school/school_mobile/modules/reveil/android/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
+expo.modules.reveil-debug-4 /home/attito/Boulot/school/school_mobile/modules/reveil/android/build/intermediates/merged_res/debug/mergeDebugResources
+expo.modules.reveil-debug-5 /home/attito/Boulot/school/school_mobile/modules/reveil/android/build/intermediates/packaged_res/debug/packageDebugResources
+expo.modules.reveil-debug-6 /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/debug/res
+expo.modules.reveil-main-7 /home/attito/Boulot/school/school_mobile/modules/reveil/android/src/main/res
+gradleHome-0 /home/attito/.gradle

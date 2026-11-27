@@ -79,6 +79,7 @@ export default function Connexion() {
             <Champ
               ref={champMotDePasse}
               libelle="Mot de passe"
+              placeholder="Ton mot de passe"
               value={motDePasse}
               onChangeText={setMotDePasse}
               secret

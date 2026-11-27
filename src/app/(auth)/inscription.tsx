@@ -87,6 +87,7 @@ export default function Inscription() {
             />
             <Champ
               libelle="Mot de passe"
+              placeholder="Au moins 8 caractères"
               value={motDePasse}
               onChangeText={setMotDePasse}
               secret

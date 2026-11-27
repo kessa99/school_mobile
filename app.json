@@ -18,10 +18,10 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": [
+      "package": "com.anonymous.schoolmobile",
+      "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
-      ],
-      "package": "com.anonymous.schoolmobile"
+      ]
     },
     "web": {
       "output": "single",
@@ -46,7 +46,8 @@
         "expo-image-picker",
         {
           "cameraPermission": "La caméra sert à photographier une copie ou un exercice pour le prof.",
-          "photosPermission": "Tes photos servent à envoyer une copie ou un exercice au prof."
+          "photosPermission": "Tes photos servent à envoyer une copie ou un exercice au prof.",
+          "microphonePermission": false
         }
       ],
       "expo-sharing",

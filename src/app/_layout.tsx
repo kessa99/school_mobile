@@ -13,10 +13,15 @@ import { useColorScheme } from "react-native";
 
 import { configurer as configurerNotifications } from "@/lib/notifications";
 import { enregistrerTacheReveil } from "@/lib/tache-reveil";
+import { KeyboardProvider } from "react-native-keyboard-controller";
+
+import { restaurerTheme } from "@/lib/apparence";
 import { FournisseurSession, useSession } from "@/lib/session";
 import { COULEURS } from "@/lib/theme";
 
 SplashScreen.preventAutoHideAsync();
+// Le thème choisi (clair, nuit, ou comme l'appareil), avant le premier écran.
+restaurerTheme().catch(() => undefined);
 // Canaux Android, boutons « Répondre » / « Dans 1 h », affichage au premier plan.
 configurerNotifications().catch(() => undefined);
 // Android : les questions silencieuses du serveur deviennent un réveil.
@@ -41,9 +46,11 @@ export default function Racine() {
         },
       }}
     >
-      <FournisseurSession>
-        <Navigation />
-      </FournisseurSession>
+      <KeyboardProvider>
+        <FournisseurSession>
+          <Navigation />
+        </FournisseurSession>
+      </KeyboardProvider>
       <StatusBar style={sombre ? "light" : "dark"} />
     </ThemeProvider>
   );

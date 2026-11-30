@@ -1,17 +1,12 @@
 import { Link } from "expo-router";
 import { useRef, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-  type TextInputInstance,
-} from "react-native";
+import { StyleSheet, View, type TextInputInstance } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Eclat } from "@/components/eclat";
+import { Eclat, Filigrane } from "@/components/eclat";
 import { BoutonGoogle, GOOGLE_CONFIGURE, SeparateurEmail } from "@/components/bouton-google";
+import { BoutonTheme } from "@/components/bouton-theme";
 import { Bouton, Champ, Texte } from "@/components/ui";
 import { ErreurApi } from "@/lib/api";
 import { useSession } from "@/lib/session";
@@ -43,8 +38,14 @@ export default function Connexion() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.fond }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+      <Filigrane />
+      {/* En haut à droite, comme sur le formulaire du web. */}
+      <View style={{ position: "absolute", top: 8, right: 12, zIndex: 1 }}>
+        <SafeAreaView edges={["top"]}>
+          <BoutonTheme />
+        </SafeAreaView>
+      </View>
+      <KeyboardAwareScrollView bottomOffset={24} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
           <View style={styles.marque}>
             <Eclat taille={56} />
             <Texte ton="titre" style={{ fontSize: 30, textAlign: "center" }}>
@@ -107,8 +108,7 @@ export default function Connexion() {
               Créer mon compte
             </Link>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 }

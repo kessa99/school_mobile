@@ -3,6 +3,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ChatProf } from "@/components/chat-prof";
 import { ChoixCours } from "@/components/choix-cours";
+import { Filigrane } from "@/components/eclat";
 import { api } from "@/lib/api";
 import { useCouleurs } from "@/lib/theme";
 import type { Document } from "@/types/api";
@@ -31,6 +32,7 @@ export default function Prof() {
 
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: c.fond }}>
+      <Filigrane />
       <ChatProf
         key={choisi ?? TOUS}
         documentId={choisi}

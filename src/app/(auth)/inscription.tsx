@@ -1,19 +1,14 @@
 import { Link } from "expo-router";
 import { Check } from "lucide-react-native";
 import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Linking,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ChoixPays } from "@/components/choix-pays";
 import { BoutonGoogle, GOOGLE_CONFIGURE, SeparateurEmail } from "@/components/bouton-google";
+import { BoutonTheme } from "@/components/bouton-theme";
+import { Filigrane } from "@/components/eclat";
 import { Bouton, Champ, Texte } from "@/components/ui";
 import { ErreurApi } from "@/lib/api";
 import { useSession } from "@/lib/session";
@@ -59,8 +54,14 @@ export default function Inscription() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.fond }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+      <Filigrane />
+      {/* En haut à droite, comme sur le formulaire du web. */}
+      <View style={{ position: "absolute", top: 8, right: 12, zIndex: 1 }}>
+        <SafeAreaView edges={["top"]}>
+          <BoutonTheme />
+        </SafeAreaView>
+      </View>
+      <KeyboardAwareScrollView bottomOffset={24} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
           <View style={{ gap: 6 }}>
             <Texte ton="titre">Créer mon compte</Texte>
             <Texte ton="doux">Gratuit. Tes cours restent à toi.</Texte>
@@ -146,8 +147,7 @@ export default function Inscription() {
               Se connecter
             </Link>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 }

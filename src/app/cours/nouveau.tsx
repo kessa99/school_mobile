@@ -1,6 +1,7 @@
 import { Redirect, router } from "expo-router";
 import { useState } from "react";
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ZoneDepot } from "@/components/cours-depot";
@@ -67,8 +68,7 @@ export default function NouveauCours() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.fond }}>
       <EnteteRetour titre="Déposer un cours" />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }} keyboardShouldPersistTaps="handled">
+      <KeyboardAwareScrollView bottomOffset={24} contentContainerStyle={{ padding: 16, gap: 16 }} keyboardShouldPersistTaps="handled">
           <View style={[styles.carte, { backgroundColor: c.carte, borderColor: c.trait }]}>
             <ZoneDepot
               fichier={fichier}
@@ -107,8 +107,7 @@ export default function NouveauCours() {
               Le traitement se fait tout seul. Tu peux fermer la page.
             </Texte>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 }

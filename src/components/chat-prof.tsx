@@ -27,7 +27,6 @@ import {
 } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
 import {
-  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
@@ -36,6 +35,7 @@ import {
   View,
   type ScrollViewInstance,
 } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ErreurApi, api } from "@/lib/api";
@@ -283,7 +283,7 @@ export function ChatProf({
   const peutEnvoyer = !envoi && (piece !== null || passage !== null || texte.trim().length >= 3);
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <View style={styles.entete}>
         <BoutonRond libelle="Mes explications passées" onPress={() => router.push("/explications")}>
           <History size={18} color={c.encre} />

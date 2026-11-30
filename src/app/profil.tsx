@@ -1,7 +1,8 @@
 import { Redirect, router, type Href } from "expo-router";
 import { ChevronRight, LogOut } from "lucide-react-native";
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ChampMatiere } from "@/components/compte-champ-matiere";
@@ -40,8 +41,7 @@ export default function EcranProfil() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.fond }}>
       <EnteteRetour titre="Mon profil" />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
+      <KeyboardAwareScrollView bottomOffset={24} contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled">
           {chargement ? (
             <Chargement lignes={3} />
           ) : erreur ? (
@@ -50,8 +50,7 @@ export default function EcranProfil() {
             <Formulaire initial={donnees} />
           ) : null}
           <Compte />
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </KeyboardAwareScrollView>
     </SafeAreaView>
   );
 }

@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { MARQUE, POLICES, useCouleurs } from "@/lib/theme";
 
+import { BoutonTheme } from "./bouton-theme";
 import { Eclat } from "./eclat";
 import { Texte } from "./ui";
 
@@ -53,7 +54,8 @@ export function PageLegale({
           <ChevronLeft size={24} color={c.encre} />
         </Pressable>
         <Eclat taille={20} />
-        <Texte style={{ fontFamily: POLICES.titre, fontSize: 15 }}>{MARQUE}</Texte>
+        <Texte style={{ fontFamily: POLICES.titre, fontSize: 15, flex: 1 }}>{MARQUE}</Texte>
+        <BoutonTheme />
       </View>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 32, gap: 32 }}>
         <View style={{ gap: 8 }}>

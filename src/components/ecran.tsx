@@ -3,7 +3,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useCouleurs } from "@/lib/theme";
 
-import { Eclat } from "./eclat";
+import { BoutonTheme } from "./bouton-theme";
+import { Eclat, Filigrane } from "./eclat";
 import { Texte } from "./ui";
 
 /** Un écran d'onglet : la zone sûre, le logo et le titre en haut. */
@@ -19,12 +20,15 @@ export function Ecran({
   const c = useCouleurs();
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: c.fond }}>
+      <Filigrane />
       <View style={styles.entete}>
         <Eclat taille={28} />
         <Texte ton="titre" style={{ flex: 1, fontSize: 24 }}>
           {titre}
         </Texte>
         {droite}
+        {/* Dans le coin, à côté du filigrane : on voit l'éclipse basculer. */}
+        <BoutonTheme />
       </View>
       <View style={{ flex: 1 }}>{children}</View>
     </SafeAreaView>

@@ -1,13 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-  type ScrollViewInstance,
-} from "react-native";
+import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -19,7 +12,8 @@ import {
   SignatureProf,
 } from "@/components/chat";
 import { ChoixCours } from "@/components/choix-cours";
-import { Eclat } from "@/components/eclat";
+import { BoutonTheme } from "@/components/bouton-theme";
+import { Eclat, Filigrane } from "@/components/eclat";
 import { Texte } from "@/components/ui";
 import { ErreurApi, api } from "@/lib/api";
 import { POLICES, useCouleurs } from "@/lib/theme";
@@ -52,6 +46,7 @@ export default function Reviser() {
 
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: c.fond }}>
+      <Filigrane />
       <View style={styles.entete}>
         <Eclat taille={28} />
         <View style={{ flex: 1, alignItems: "center" }}>
@@ -71,8 +66,8 @@ export default function Reviser() {
             </Texte>
           )}
         </View>
-        {/* Équilibre le logo, pour que le choix du cours reste au centre. */}
-        <View style={{ width: 28 }} />
+        {/* Dans le coin, à côté du filigrane : on voit l'éclipse basculer. */}
+        <BoutonTheme />
       </View>
       {/* Changer de cours, c'est repartir de zéro : la clé remonte la conversation. */}
       <Revision
@@ -319,7 +314,7 @@ function Revision({
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior="padding"
     >
       <ScrollView
         ref={fil}
